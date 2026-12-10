@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Input Data Retur/EA Eiger Condet</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#070b14;--panel:#0d1420;--p2:#101a2b;--line:rgba(148,178,199,.16);--text:#eaf2f4;--muted:#7c93a8;--teal:#2dd9c0;--teald:rgba(45,217,192,.13);--orange:#f5a623;--red:#ef5b5b;--green:#10b981;--yellow:#eab308;--blue:#4b91f7;--sh:0 40px 90px -30px rgba(0,0,0,.6)}
+[data-theme=light]{--bg:#f1f5f9;--panel:#fff;--p2:#f8fafc;--line:rgba(15,23,42,.12);--text:#0f172a;--muted:#475569;--teal:#0d9488;--teald:rgba(13,148,136,.1);--orange:#b45309;--red:#e11d48;--sh:0 20px 50px -15px rgba(15,23,42,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:radial-gradient(1000px 600px at 85% -10%,var(--teald),transparent 60%),var(--bg);color:var(--text);min-height:100vh;transition:background .25s,color .25s}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.mono,label,input,select,th,td,.sub{font-family:'JetBrains Mono',monospace}
+.app{max-width:1700px;margin:28px auto;display:grid;grid-template-columns:minmax(280px,22%) 1fr;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.rail{padding:30px 24px;background:linear-gradient(180deg,var(--teald),transparent 40%),var(--p2);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-width:0}
+.sub{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.store b{display:block;font-size:13px;letter-spacing:.1em}
+.pill{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;background:var(--teald);border:1px solid color-mix(in srgb,var(--teal) 35%,transparent);color:var(--teal);font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em}
+.pill .i{display:flex;gap:8px}.truck{animation:mv 2s ease-in-out infinite}@keyframes mv{50%{transform:translateX(10px)}}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.box h2{font:600 11px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+.list{display:flex;flex-direction:column;gap:10px;padding:10px;max-height:62vh;overflow:auto}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:16px 6px;font-family:'JetBrains Mono'}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--p2);font-size:12px;display:flex;flex-direction:column;gap:5px;transition:.18s}.card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.card b{font-size:13px}.card small{color:var(--muted);font-family:'JetBrains Mono';font-size:10.5px}
+.bd{display:inline-flex;align-items:center;gap:4px;font:700 10px 'JetBrains Mono';letter-spacing:.05em;padding:4px 8px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:3px}
+details summary{list-style:none;font:700 11px 'JetBrains Mono';color:var(--orange);cursor:pointer}details summary::-webkit-details-marker{display:none}
+.flow{margin:10px 0 2px 5px;padding-left:14px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.flow[hidden]{display:none}.flow div{position:relative;font-size:10px}.flow div::before{content:'';position:absolute;left:-19px;top:2px;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}.flow span{color:var(--muted);display:block;font-size:9.5px}
+.main{min-width:0}.head{padding:30px 34px 18px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.idb{font:500 12px 'JetBrains Mono';padding:4px 10px;border-radius:6px;color:var(--orange);background:color-mix(in srgb,var(--orange) 13%,transparent);border:1px solid color-mix(in srgb,var(--orange) 40%,transparent)}
+.live{display:flex;align-items:center;gap:7px;color:var(--teal);font:500 15px 'JetBrains Mono';margin-left:auto}.live i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pl 1.8s infinite}@keyframes pl{0%{box-shadow:0 0 0 0 var(--teal)}80%,100%{box-shadow:0 0 0 9px transparent}}
+.ibtn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--p2);display:inline-flex;align-items:center;justify-content:center}.ibtn:hover{border-color:var(--teal);color:var(--teal)}
+h1{font-size:30px;line-height:1.15}h2.t{font-size:22px;margin-bottom:6px}
+.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 34px;border-bottom:1px solid var(--line)}
+.tab{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:var(--p2);color:var(--muted);font:600 11.5px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.tab:hover{color:var(--text);transform:translateY(-1px)}.tab.on{color:#05201b;background:linear-gradient(135deg,#34e6cb,#21b89e);border-color:transparent;box-shadow:0 8px 22px -6px var(--teal)}[data-theme=light] .tab.on{color:#fff;background:linear-gradient(135deg,#0d9488,#0f766e)}
+.busy{display:none;margin-left:auto;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;background:#800020;color:#fff;font:600 10px 'JetBrains Mono'}.busy.on{display:flex}.busy i{width:6px;height:6px;border-radius:50%;background:#fff;animation:bz 1s infinite}.busy i:nth-child(2){animation-delay:.2s}.busy i:nth-child(3){animation-delay:.4s}@keyframes bz{50%{opacity:.2;transform:translateY(-3px)}}
+.body{padding:30px 34px;min-height:600px}.pane{display:none}.pane.on{display:block;animation:fi .25s}@keyframes fi{from{opacity:0;transform:translateY(5px)}}
+.eb{font:11px 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}.muted{color:var(--muted);font-size:13px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px 20px;max-width:980px;margin-top:18px}
+.f{margin-bottom:12px}.f label{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}.fc{position:relative}
+.fc svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+input,select{width:100%;padding:11px 12px 11px 38px;border-radius:8px;border:1px solid var(--line);background:var(--p2);font-size:13px;outline:0;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teald)}input[readonly]{color:var(--teal);background:var(--teald)}input.ok{border-color:var(--teal)}select option{color:#000}
+.hint{font:11px 'JetBrains Mono';min-height:15px;margin-top:5px;color:var(--muted)}
+.btn{background:linear-gradient(180deg,#34e6cb,#21b89e);color:#05201b;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;border-radius:9px;padding:14px;box-shadow:0 10px 28px -10px var(--teal);transition:.15s;font-family:'JetBrains Mono'}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.sm{padding:10px 14px;font-size:12px}.btn.ld::before{content:'';display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;vertical-align:-2px;animation:rt .7s linear infinite}@keyframes rt{to{transform:rotate(360deg)}}
+.sub-row{grid-column:1/-1}
+.tb{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.tw{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;min-width:1000px;border-collapse:collapse;font-size:12px}th{position:sticky;top:0;background:var(--p2);color:var(--teal);text-align:left;padding:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}tr:hover td{background:var(--teald)}tr.tmp td{opacity:.6}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:12px 'JetBrains Mono';color:var(--muted)}.pg div{display:flex;gap:8px}
+#toasts{position:fixed;top:18px;right:18px;z-index:50;display:flex;flex-direction:column;gap:8px}.toast{padding:12px 16px;border-radius:10px;font:700 12px 'JetBrains Mono';background:var(--panel);border:1px solid var(--c);color:var(--c);box-shadow:var(--sh);animation:fi .2s}
+@media(max-width:860px){.app{grid-template-columns:1fr;margin:0;border-radius:0}.rail{border-right:0;border-bottom:1px solid var(--line)}.head,.body,.tabs{padding-left:18px;padding-right:18px}h1{font-size:23px}.list{max-height:none}.busy{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+<div class="app">
+<aside class="rail">
+  <div class="store"><b>ST EG CONDET JAKARTA TIMUR</b><span class="sub">Form input data · Akses internal</span></div>
+  <div class="pill"><span class="i"><i data-lucide="store"></i><i data-lucide="truck" class="truck"></i><i data-lucide="store"></i></span>Retur/EA Store</div>
+  <div class="sub" id="dateline"></div>
+  <section class="box"><h2>📦 Status Data Kamu <span id="cnt" class="mono"></span></h2><div class="list" id="slist"><div class="empty">Belum ada input data hari ini</div></div></section>
+</aside>
+<section class="main">
+  <header class="head">
+    <div class="top"><span class="idb">2436</span><span class="live"><i></i><span id="clock"></span></span>
+      <button class="ibtn" id="theme" title="Ganti tema"><i data-lucide="sun-moon"></i></button></div>
+    <h1>Form Input Data Retur/EA Eiger Condet</h1>
+  </header>
+  <nav class="tabs">
+    <button class="tab on" data-tab="input"><i data-lucide="pen-square" style="width:14px"></i>Input Data</button>
+    <button class="tab" data-tab="retur"><i data-lucide="list" style="width:14px"></i>Data Retur</button>
+    <div class="busy" id="busy"><i></i><i></i><i></i>Harap menunggu, traffic store sedang ramai</div>
+  </nav>
+  <div class="body">
+    <section class="pane on" id="p-input"><div class="eb">Data Input</div><h2 class="t">Input Barang</h2><p class="muted">Isi Site Toko dan Artikel — data lain terisi otomatis saat Anda mengetik atau scan.</p>
+      <form id="fm" autocomplete="off">
+        <div class="f"><label for="f-tgl">Tanggal</label><div class="fc"><i data-lucide="calendar-days"></i><input id="f-tgl" readonly></div></div>
+        <div class="f"><label for="f-site">Site Toko *</label><div class="fc"><i data-lucide="map-pin"></i><input id="f-site" required autocapitalize="characters" enterkeyhint="next"></div><div class="hint" id="siteh"></div></div>
+        <div class="f"><label for="f-nama">Nama Toko</label><div class="fc"><i data-lucide="store"></i><input id="f-nama" maxlength="35" placeholder="Terisi otomatis"></div></div>
+        <div class="f"><label for="f-branch">Branch</label><div class="fc"><i data-lucide="git-branch"></i><input id="f-branch" placeholder="Terisi otomatis"></div></div>
+        <div class="f"><label for="f-art">Artikel *</label><div class="fc"><i data-lucide="scan-barcode"></i><input id="f-art" required enterkeyhint="next"></div><div class="hint" id="arth"></div></div>
+        <div class="f"><label for="f-brg">Nama Barang</label><div class="fc"><i data-lucide="package"></i><input id="f-brg" required placeholder="Terisi otomatis"></div></div>
+        <div class="f"><label for="f-mc3">MC Lvl 3</label><div class="fc"><i data-lucide="layers-3"></i><input id="f-mc3" placeholder="Terisi otomatis"></div></div>
+        <div class="f"><label for="f-mc4">MC Lvl 4</label><div class="fc"><i data-lucide="layers-2"></i><input id="f-mc4" placeholder="Terisi otomatis"></div></div>
+        <div class="f"><label for="f-qty">Quantity</label><div class="fc"><i data-lucide="hash"></i><input id="f-qty" type="number" min="1" inputmode="numeric" required></div></div>
+        <div class="f"><label for="f-tuj">Tujuan</label><div class="fc"><i data-lucide="navigation"></i><select id="f-tuj" required><option value="" selected disabled>📍 Pilih Tujuan</option><option>EA</option><option>RETUR</option></select></div></div>
+        <div class="f"><label for="f-kir">Pengiriman</label><div class="fc"><i data-lucide="truck"></i><select id="f-kir" required><option value="" selected disabled>🚚 Pilih Kurir Pengiriman</option><option>CSS</option><option>Anter Aja</option><option>GoSend</option><option>Grab Express</option><option>Lalamove</option><option>JNT</option><option>JNE</option><option>Shopex</option><option>Pick Up RA</option></select></div></div>
+        <div class="sub-row"><button class="btn" id="sbtn" style="width:100%;max-width:340px">Kirim Data</button></div>
+      </form></section>
+    <section class="pane" id="p-retur"><div class="eb">Data Retur</div>
+      <div class="tb"><div><h2 class="t">Daftar Retur</h2><p class="muted">Data retur yang diinput atau diupdate hari ini. Diperbarui otomatis tiap 15 detik.</p></div><button class="btn sm" id="rfr">Refresh</button></div>
+      <div class="tw"><table><thead><tr><th>Tanggal</th><th>Site</th><th>Nama Toko</th><th>Branch</th><th>Artikel</th><th>Nama Barang</th><th>MC 3</th><th>MC 4</th><th>Qty</th><th>Status</th><th>Tujuan</th><th>Pengiriman</th><th>STO</th><th>Status Kirim</th></tr></thead><tbody id="rb"></tbody></table></div>
+      <div class="pg"><span id="ri"></span><div><button class="btn sm" id="rp">← Prev</button><button class="btn sm" id="rn">Next →</button></div></div></section>
+  </div>
+</section>
+</div>
+
+<script>
+const E={
+  stores:'https://script.google.com/macros/s/AKfycbwBeR2o1vTIq4dS6eQOY9GhADtYR92dfZ-q59VM_GKvZZNTq-1W3IIMEsMbxEqnlbm1/exec',
+  mc:'https://script.google.com/macros/s/AKfycbwNDTCj_MCS_kon18Rj6RBvYijI4w8CqmUDCsz66HcYjTIjsa0w1YxgExqwxZ7A7UMq/exec',
+  retur:'https://script.google.com/macros/s/AKfycbzmHYSX45ZUXq9ISbq5VunRB38cMEpTjvCIQbrgnVr_TxivT1AlnuSqYJukl-H0sRk6_w/exec',
+  submit:'https://script.google.com/macros/s/AKfycbyxw1TLm8RYpmfqANaHVcaX7SjhI3XF5qJte8CZUQX0U93CheAb0aVASgr_aQydlBZ1gg/exec'};
+const REF_TTL=30*60*1000, POLL=15000, PER=15;
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=j=>Array.isArray(j)?j:(j&&(j.data||j.rows||Object.values(j).find(Array.isArray)))||[];
+const N=r=>{const o={};for(const k in r)o[k.toLowerCase().replace(/[^a-z0-9]/g,'')]=r[k]==null?'':String(r[k]).trim();return o};
+const nk=s=>String(s??'').trim().toUpperCase(), na=s=>nk(s).replace(/\s+/g,'').replace(/^'+/,'').replace(/\.0+$/,'');
+function toast(m,t){const e=document.createElement('div');e.className='toast';e.style.setProperty('--c',t==='err'?'var(--red)':'var(--teal)');e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>e.remove(),3200)}
+const hint=(id,t,c)=>{const e=$(id);e.textContent=t;e.style.color=c||''};
+
+/* tema, jam, indikator ramai (Sabtu/Minggu) */
+const setTheme=t=>{document.documentElement.dataset.theme=t;localStorage.setItem('theme',t)};
+setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+const D=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function tick(){const n=new Date(),t=`${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;$('clock').textContent=t;
+  $('dateline').textContent=`${D[n.getDay()]}, ${n.getDate()} ${B[n.getMonth()]} ${n.getFullYear()} · Data entry`;$('f-tgl').value=`${n.getDate()}/${pad(n.getMonth()+1)}/${n.getFullYear()} ${t}`;$('busy').classList.toggle('on',n.getDay()%6===0)}
+tick();setInterval(tick,1000);
+
+/* tab */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('p-'+b.dataset.tab).classList.add('on');if(b.dataset.tab==='retur')refresh();else $('f-site').focus()});
+
+/* ===== Lookup instan: cache lokal + Map O(1) ===== */
+const siteIdx=new Map(),artIdx=new Map();let siteReady=false,artReady=false;const fa={site:false,art:false};
+const cs=(k,d)=>{try{localStorage.setItem('eg_'+k,JSON.stringify({t:Date.now(),d}))}catch{}},cl=k=>{try{return JSON.parse(localStorage.getItem('eg_'+k)||'null')}catch{return null}};
+const cToko=rows=>rows.map(r=>{const v=N(r);return[v.site||v.sitetoko||'',v.name||v.namatoko||'',v.branch||'']}).filter(x=>x[0]);
+function cMc(rows){let k=null;const o=[];for(const r of rows){if(!r)continue;if(!k){const ks=Object.keys(r),f=fn=>ks.find(x=>fn(x.toLowerCase().replace(/[^a-z0-9]/g,'')));
+  k={a:f(h=>['artikel','article','kodeartikel','sku'].includes(h)),n:f(h=>['namabarang','nama','namaartikel','deskripsi','description'].includes(h)),m3:f(h=>h.includes('mc')&&h.includes('3')),m4:f(h=>h.includes('mc')&&h.includes('4'))}}
+  if(!k.a)continue;const a=String(r[k.a]??'').trim();if(a)o.push([a,k.n?String(r[k.n]??''):'',k.m3?String(r[k.m3]??''):'',k.m4?String(r[k.m4]??''):''])}return o}
+function bToko(rows){siteIdx.clear();rows.forEach(([s,n,b])=>siteIdx.set(nk(s),{n:n.slice(0,35),b}));siteReady=true;lookupSite()}
+function bMc(rows){artIdx.clear();rows.forEach(([a,n,m3,m4])=>{const v={n,m3,m4},k=na(a);if(!k)return;if(!artIdx.has(k))artIdx.set(k,v);const z=k.replace(/^0+/,'');if(z&&!artIdx.has(z))artIdx.set(z,v)});artReady=true;lookupArt()}
+async function sync(key,url,compact,build){const c=cl(key);if(c)build(c.d);if(c&&Date.now()-c.t<REF_TTL)return;
+  try{const rows=compact(arr(await(await fetch(url)).json()));cs(key,rows);build(rows)}catch{if(!c)build([])}}
+const setRO=(ids,v)=>ids.forEach(i=>$(i).readOnly=v);
+function lookupSite(final){const v=nk($('f-site').value);
+  if(!v){if(fa.site){$('f-nama').value=$('f-branch').value='';fa.site=false}setRO(['f-nama','f-branch'],false);hint('siteh','');return}
+  if(!siteReady)return hint('siteh','⏳ Memuat data toko...','var(--orange)');
+  const m=siteIdx.get(v);
+  if(m){$('f-nama').value=m.n;$('f-branch').value=m.b;fa.site=true;setRO(['f-nama','f-branch'],true);hint('siteh','✓ Toko ditemukan: '+m.n,'var(--teal)')}
+  else{if(fa.site){$('f-nama').value=$('f-branch').value='';fa.site=false}setRO(['f-nama','f-branch'],false);hint('siteh',final?'⚠ Toko tidak ditemukan — input manual wajib':'','var(--red)')}}
+function lookupArt(final){const v=na($('f-art').value);
+  if(!v){if(fa.art){['f-brg','f-mc3','f-mc4'].forEach(i=>$(i).value='');fa.art=false}setRO(['f-brg','f-mc3','f-mc4'],false);hint('arth','');return}
+  if(!artReady)return hint('arth','⏳ Memuat data artikel...','var(--orange)');
+  const m=artIdx.get(v)||artIdx.get(v.replace(/^0+/,''));
+  if(m){$('f-brg').value=m.n;$('f-mc3').value=m.m3;$('f-mc4').value=m.m4;fa.art=true;setRO(['f-brg','f-mc3','f-mc4'],true);hint('arth','✓ Barang ditemukan: '+m.n,'var(--teal)')}
+  else{if(fa.art){['f-brg','f-mc3','f-mc4'].forEach(i=>$(i).value='');fa.art=false}setRO(['f-brg','f-mc3','f-mc4'],false);hint('arth',final?'⚠ Artikel tidak ditemukan — silakan input manual':'','var(--red)')}}
+[['f-site',lookupSite,'f-art'],['f-art',lookupArt,'f-qty']].forEach(([id,fn,next])=>{const e=$(id);
+  e.addEventListener('input',()=>fn());e.addEventListener('change',()=>fn(true));e.addEventListener('blur',()=>fn(true));
+  e.addEventListener('keydown',x=>{if(x.key==='Enter'){x.preventDefault();fn(true);$(next).focus()}})});
+$('f-nama').oninput=e=>{if(e.target.value.length>35)e.target.value=e.target.value.slice(0,35)};
+
+/* ===== Data retur hari ini ===== */
+let R=[],sig='',pending=0,page=1;
+function pd(s){const m=String(s||'').match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\D+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);if(m)return new Date(+m[3],m[2]-1,+m[1],+m[4]||0,+m[5]||0,+m[6]||0);const d=new Date(s);return isNaN(d)?null:d}
+const isToday=d=>d&&d.toDateString()===new Date().toDateString();
+const rec=raw=>{const v=N(raw);return{v,d:pd(v.tanggal)}};
+const setR=rows=>{R=rows.map(rec).filter(r=>isToday(r.d)).sort((a,b)=>b.d-a.d)};
+const stateOf=s=>{s=(s||'WAITING').toUpperCase();return/PROC|PROSES/.test(s)?'PROCESS':/READY|SELESAI|COMPLETED/.test(s)?'READY':/CANCEL|BATAL/.test(s)?'CANCEL':'WAITING'};
+const COL={WAITING:'var(--blue)',PROCESS:'var(--orange)',READY:'var(--green)',CANCEL:'var(--red)'};
+const fdate=s=>{const m=String(s).match(/^(\d+)\/(\d+)\/(\d{4})\s+(\d+):(\d+)/);return m?`${pad(m[1])}/${pad(m[2])}/${m[3]} ${pad(m[4])}:${m[5]}`:s};
+function render(){
+  $('cnt').textContent=R.length?`(${R.length})`:'';
+  $('slist').innerHTML=R.map(({v,tmp})=>{const s=stateOf(v.status),hasSto=v.sto&&v.sto!=='-'&&v.sto!=='0',sent=v.statuspengiriman&&!/BELUM/i.test(v.statuspengiriman);
+    const st=[['Waiting','Sudah masuk','var(--teal)'],['Verifikasi',s==='READY'?'Siap — barang terverifikasi':s==='CANCEL'?'Dibatalkan':s==='PROCESS'?'Sedang diproses':'Menunggu verifikasi',s==='READY'?'var(--teal)':s==='CANCEL'?'var(--red)':s==='PROCESS'?'var(--orange)':'var(--muted)'],
+      ['STO',hasSto?'No. STO: '+esc(v.sto):'Belum tercatat',hasSto?'var(--teal)':'var(--orange)'],['Pengiriman',sent?esc(v.statuspengiriman):'Menunggu penyerahan paket',sent?'var(--teal)':'var(--orange)']];
+    return`<div class="card" style="${tmp?'opacity:.6':''}"><b>🏬 ${esc(v.namatoko||'-')}</b><small>📦 ${esc(v.namabarang||'-')}</small><small>↳ ${esc(v.tujuan||'-')} · ${esc(v.pengiriman||'-')} · ${esc(v.quantity)} pcs</small>
+      <div class="row"><span class="bd" style="--c:${COL[s]}">${tmp?'MENGIRIM…':s}</span><details><summary>👁 Lihat</summary></details></div>
+      <div class="flow" hidden>${st.map(([a,b,c],i)=>`<div style="--c:${c}"><b>${i+1}. ${a}</b><span>${b}</span></div>`).join('')}</div></div>`}).join('')||'<div class="empty">Belum ada input data hari ini</div>';
+  const pages=Math.max(1,Math.ceil(R.length/PER));if(page>pages)page=pages;
+  $('rb').innerHTML=R.slice((page-1)*PER,page*PER).map(({v,tmp})=>`<tr class="${tmp?'tmp':''}"><td>${esc(fdate(v.tanggal).slice(0,10))}</td><td>${esc(v.sitetoko)}</td><td>${esc(v.namatoko)}</td><td>${esc(v.branch)}</td><td>${esc(v.artikel)}</td><td>${esc(v.namabarang)}</td><td>${esc(v.mclvl3)}</td><td>${esc(v.mclvl4)}</td><td>${esc(v.quantity)}</td><td>${esc(v.status||'WAITING')}</td><td>${esc(v.tujuan)}</td><td>${esc(v.pengiriman)}</td><td>${esc(v.sto)}</td><td>${esc(v.statuspengiriman)}</td></tr>`).join('')||'<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:18px">Belum ada data retur untuk hari ini</td></tr>';
+  $('ri').textContent=`Halaman ${page} dari ${pages} · ${R.length} data`;$('rp').disabled=page<=1;$('rn').disabled=page>=pages}
+$('slist').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const f=s.closest('.card').querySelector('.flow');f.hidden=!f.hidden});
+$('rp').onclick=()=>{page--;render()};$('rn').onclick=()=>{page++;render()};
+async function load(){const j=arr(await(await fetch(E.retur)).json());sig=JSON.stringify(j);cs('retur',j);setR(j);render()}
+async function refresh(btn){if(btn){btn.disabled=true;btn.classList.add('ld')}try{await load();if(btn)toast('Data diperbarui')}catch{toast('Gagal memuat data retur','err')}if(btn){btn.disabled=false;btn.classList.remove('ld')}}
+$('rfr').onclick=function(){refresh(this)};
+async function silent(){if(pending||document.hidden)return;try{const j=arr(await(await fetch(E.retur)).json()),s=JSON.stringify(j);if(s!==sig){sig=s;cs('retur',j);setR(j);render()}}catch{}}
+setInterval(silent,POLL);document.addEventListener('visibilitychange',silent);
+
+/* ===== Kirim data (optimistis) ===== */
+$('fm').onsubmit=async e=>{e.preventDefault();
+  const g=i=>$(i).value.trim(),val={Tanggal:$('f-tgl').value,SiteToko:g('f-site'),NamaToko:g('f-nama'),Branch:g('f-branch'),Artikel:g('f-art'),NamaBarang:g('f-brg'),McLvl3:g('f-mc3'),McLvl4:g('f-mc4'),Quantity:$('f-qty').value,Tujuan:$('f-tuj').value,Pengiriman:$('f-kir').value,Status:'WAITING',STO:''};
+  if(!val.SiteToko||!val.Artikel){hint(!val.SiteToko?'siteh':'arth','⚠ Wajib diisi','var(--red)');return}
+  const tmp={v:N(val),d:new Date(),tmp:1};R.unshift(tmp);page=1;render();
+  $('fm').reset();fa.site=fa.art=false;setRO(['f-nama','f-branch','f-brg','f-mc3','f-mc4'],false);hint('siteh','');hint('arth','');tick();$('f-site').focus();
+  pending++;
+  try{const r=await fetch(E.submit,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(val).toString()});if(!r.ok)throw 0;toast('✓ Data berhasil dikirim')}
+  catch{R=R.filter(x=>x!==tmp);render();toast('Data belum terkirim — form dikembalikan, coba lagi','err');
+    const m={'f-site':val.SiteToko,'f-art':val.Artikel,'f-qty':val.Quantity,'f-tuj':val.Tujuan,'f-kir':val.Pengiriman};for(const k in m)$(k).value=m[k];lookupSite(true);lookupArt(true)}
+  pending--;if(!pending)load().catch(()=>{})};
+
+/* ===== Boot: tampilkan cache dulu, segarkan di latar ===== */
+const rc=cl('retur');if(rc){sig=JSON.stringify(rc.d);setR(rc.d)}render();
+sync('toko',E.stores,cToko,bToko);sync('mc',E.mc,cMc,bMc);load().catch(()=>{});
+lucide.createIcons();$('f-site').focus();
+</script>
+</body>
+</html>
