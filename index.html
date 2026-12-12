@@ -60,6 +60,7 @@ td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}tr:hover 
 .pg{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:12px 'JetBrains Mono';color:var(--muted)}.pg div{display:flex;gap:8px}
 #toasts{position:fixed;top:18px;right:18px;z-index:50;display:flex;flex-direction:column;gap:8px}.toast{padding:12px 16px;border-radius:10px;font:700 12px 'JetBrains Mono';background:var(--panel);border:1px solid var(--c);color:var(--c);box-shadow:var(--sh);animation:fi .2s}
 @media(max-width:860px){.app{grid-template-columns:1fr;margin:0;border-radius:0}.rail{border-right:0;border-bottom:1px solid var(--line)}.head,.body,.tabs{padding-left:18px;padding-right:18px}h1{font-size:23px}.list{max-height:none}.busy{margin-left:0;width:100%}}
+.card{cursor:pointer}.lh{font:700 11px 'JetBrains Mono';color:var(--orange)}tr.hl td{background:color-mix(in srgb,var(--orange) 24%,transparent)!important;box-shadow:inset 0 1px 0 var(--orange),inset 0 -1px 0 var(--orange)}
 </style>
 </head>
 <body>
@@ -163,7 +164,7 @@ function lookupArt(final){const v=na($('f-art').value);
 $('f-nama').oninput=e=>{if(e.target.value.length>35)e.target.value=e.target.value.slice(0,35)};
 
 /* ===== Data retur hari ini ===== */
-let R=[],sig='',pending=0,page=1;
+let R=[],sig='',pending=0,page=1,hlKey=null;const open=new Set(),kOf=v=>v.id||`${v.tanggal}|${v.sitetoko}|${v.artikel}`;
 function pd(s){const m=String(s||'').match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\D+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);if(m)return new Date(+m[3],m[2]-1,+m[1],+m[4]||0,+m[5]||0,+m[6]||0);const d=new Date(s);return isNaN(d)?null:d}
 const isToday=d=>d&&d.toDateString()===new Date().toDateString();
 const rec=raw=>{const v=N(raw);return{v,d:pd(v.tanggal)}};
@@ -176,13 +177,18 @@ function render(){
   $('slist').innerHTML=R.map(({v,tmp})=>{const s=stateOf(v.status),hasSto=v.sto&&v.sto!=='-'&&v.sto!=='0',sent=v.statuspengiriman&&!/BELUM/i.test(v.statuspengiriman);
     const st=[['Waiting','Sudah masuk','var(--teal)'],['Verifikasi',s==='READY'?'Siap — barang terverifikasi':s==='CANCEL'?'Dibatalkan':s==='PROCESS'?'Sedang diproses':'Menunggu verifikasi',s==='READY'?'var(--teal)':s==='CANCEL'?'var(--red)':s==='PROCESS'?'var(--orange)':'var(--muted)'],
       ['STO',hasSto?'No. STO: '+esc(v.sto):'Belum tercatat',hasSto?'var(--teal)':'var(--orange)'],['Pengiriman',sent?esc(v.statuspengiriman):'Menunggu penyerahan paket',sent?'var(--teal)':'var(--orange)']];
-    return`<div class="card" style="${tmp?'opacity:.6':''}"><b>🏬 ${esc(v.namatoko||'-')}</b><small>📦 ${esc(v.namabarang||'-')}</small><small>↳ ${esc(v.tujuan||'-')} · ${esc(v.pengiriman||'-')} · ${esc(v.quantity)} pcs</small>
-      <div class="row"><span class="bd" style="--c:${COL[s]}">${tmp?'MENGIRIM…':s}</span><details><summary>👁 Lihat</summary></details></div>
-      <div class="flow" hidden>${st.map(([a,b,c],i)=>`<div style="--c:${c}"><b>${i+1}. ${a}</b><span>${b}</span></div>`).join('')}</div></div>`}).join('')||'<div class="empty">Belum ada input data hari ini</div>';
+    const k=kOf(v);return`<div class="card" data-k="${esc(k)}" style="${tmp?'opacity:.6':''}"><b>🏬 ${esc(v.namatoko||'-')}</b><small>📦 ${esc(v.namabarang||'-')}</small><small>↳ ${esc(v.tujuan||'-')} · ${esc(v.pengiriman||'-')} · ${esc(v.quantity)} pcs</small>
+      <div class="row"><span class="bd" style="--c:${COL[s]}">${tmp?'MENGIRIM…':s}</span><span class="lh">👁 Lihat</span></div>
+      <div class="flow"${open.has(k)?'':' hidden'}>${st.map(([a,b,c],i)=>`<div style="--c:${c}"><b>${i+1}. ${a}</b><span>${b}</span></div>`).join('')}</div></div>`}).join('')||'<div class="empty">Belum ada input data hari ini</div>';
   const pages=Math.max(1,Math.ceil(R.length/PER));if(page>pages)page=pages;
-  $('rb').innerHTML=R.slice((page-1)*PER,page*PER).map(({v,tmp})=>`<tr class="${tmp?'tmp':''}"><td>${esc(fdate(v.tanggal).slice(0,10))}</td><td>${esc(v.sitetoko)}</td><td>${esc(v.namatoko)}</td><td>${esc(v.branch)}</td><td>${esc(v.artikel)}</td><td>${esc(v.namabarang)}</td><td>${esc(v.mclvl3)}</td><td>${esc(v.mclvl4)}</td><td>${esc(v.quantity)}</td><td>${esc(v.status||'WAITING')}</td><td>${esc(v.tujuan)}</td><td>${esc(v.pengiriman)}</td><td>${esc(v.sto)}</td><td>${esc(v.statuspengiriman)}</td></tr>`).join('')||'<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:18px">Belum ada data retur untuk hari ini</td></tr>';
+  $('rb').innerHTML=R.slice((page-1)*PER,page*PER).map(({v,tmp})=>`<tr data-k="${esc(kOf(v))}" class="${tmp?'tmp':''}${kOf(v)===hlKey?' hl':''}"><td>${esc(fdate(v.tanggal).slice(0,10))}</td><td>${esc(v.sitetoko)}</td><td>${esc(v.namatoko)}</td><td>${esc(v.branch)}</td><td>${esc(v.artikel)}</td><td>${esc(v.namabarang)}</td><td>${esc(v.mclvl3)}</td><td>${esc(v.mclvl4)}</td><td>${esc(v.quantity)}</td><td>${esc(v.status||'WAITING')}</td><td>${esc(v.tujuan)}</td><td>${esc(v.pengiriman)}</td><td>${esc(v.sto)}</td><td>${esc(v.statuspengiriman)}</td></tr>`).join('')||'<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:18px">Belum ada data retur untuk hari ini</td></tr>';
   $('ri').textContent=`Halaman ${page} dari ${pages} · ${R.length} data`;$('rp').disabled=page<=1;$('rn').disabled=page>=pages}
-$('slist').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const f=s.closest('.card').querySelector('.flow');f.hidden=!f.hidden});
+$('slist').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const k=c.dataset.k;
+  open.has(k)?open.delete(k):open.add(k);                       // otomatis menekan "Lihat"
+  const i=R.findIndex(r=>kOf(r.v)===k);if(i>=0)page=Math.floor(i/PER)+1;hlKey=k;
+  document.querySelector('.tab[data-tab="retur"]').click();       // otomatis membuka menu Data Retur
+  render();setTimeout(()=>{const t=[...document.querySelectorAll('#rb tr')].find(r=>r.dataset.k===k);if(t)t.scrollIntoView({block:'center',behavior:'smooth'})},120);
+  setTimeout(()=>{hlKey=null;document.querySelectorAll('#rb tr.hl').forEach(r=>r.classList.remove('hl'))},4500)});
 $('rp').onclick=()=>{page--;render()};$('rn').onclick=()=>{page++;render()};
 async function load(){const j=arr(await(await fetch(E.retur)).json());sig=JSON.stringify(j);cs('retur',j);setR(j);render()}
 async function refresh(btn){if(btn){btn.disabled=true;btn.classList.add('ld')}try{await load();if(btn)toast('Data diperbarui')}catch{toast('Gagal memuat data retur','err')}if(btn){btn.disabled=false;btn.classList.remove('ld')}}
